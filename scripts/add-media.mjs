@@ -27,6 +27,10 @@ const PHOTO_MAX = 2048;   // 写真の長辺(px)
 const THUMB_SIZE = 500;   // サムネイル(正方形)
 const VIDEO_MAX = 1280;   // 動画の長辺(px)
 const VIDEO_CRF = '26';   // 画質(小さいほど高画質・大容量)
+const VIDEO_AUDIO = false; // false: 音声をすべて削除する
+const PREVIEW_SEC = 6;     // ページ上でループ再生するお試し版の長さ(秒)
+const PREVIEW_MAX = 640;   // お試し版の長辺(px)
+const POSTER_MAX = 960;    // 再生前に表示する静止画の長辺(px)
 const WARN_MB = 50;       // GitHubが警告を出すサイズ
 const LIMIT_MB = 100;     // GitHubが拒否するサイズ
 
@@ -52,6 +56,7 @@ function captionFromName(file) {
     /^(img|dsc|dscn|dscf|pxl|mov|vid|mvimg|photo|video|image|screenshot|line_|s_|スクリーンショット)[\s_-]*[\d_\-\s.]*/i,
     /^[\d_\-\s.]+$/,
     /^[0-9a-f-]{16,}$/i,
+    /^[\w-]{16,}$/,          // ランダムな英数字だけの長い名前（ダウンロード・LINE保存など）
   ];
   if (auto.some((re) => re.test(base) && base.replace(re, '').trim() === '')) return '';
   return base;
@@ -204,44 +209,70 @@ async function processVideo(file, hash, ffmpeg) {
   const date = toLocalIso(info.date ?? (await fs.stat(file)).mtime);
   const id = idFromDate(date, hash);
   const src = `media/videos/${id}.mp4`;
+  const preview = `media/videos/${id}-preview.mp4`;
+  const poster = `media/photos/${id}-poster.webp`;
   const thumb = `media/thumbs/${id}.webp`;
   const out = path.join(DOCS, src);
+  const scale = (long) => `scale='if(gte(iw,ih),min(${long},iw),-2)':'if(gte(iw,ih),-2,min(${long},ih))',format=yuv420p`;
+  const noMeta = ['-map_metadata', '-1', '-map_chapters', '-1']; // 位置情報などのメタデータを削除
+  const created = [];
 
-  const long = VIDEO_MAX;
-  await run(ffmpeg, [
-    '-hide_banner', '-loglevel', 'error', '-y', '-i', file,
-    '-map', '0:v:0', '-map', '0:a:0?',
-    '-vf', `scale='if(gte(iw,ih),min(${long},iw),-2)':'if(gte(iw,ih),-2,min(${long},ih))',format=yuv420p`,
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', VIDEO_CRF, '-profile:v', 'high',
-    '-c:a', 'aac', '-b:a', '128k',
-    '-map_metadata', '-1', '-map_chapters', '-1',  // 位置情報などのメタデータを削除
-    '-movflags', '+faststart',                     // ダウンロード途中から再生できるように
-    out,
-  ], { maxBuffer: 50 * 1024 * 1024 });
+  try {
+    // 本編
+    await run(ffmpeg, [
+      '-hide_banner', '-loglevel', 'error', '-y', '-i', file,
+      '-map', '0:v:0', ...(VIDEO_AUDIO ? ['-map', '0:a:0?', '-c:a', 'aac', '-b:a', '128k'] : ['-an']),
+      '-vf', scale(VIDEO_MAX),
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', VIDEO_CRF, '-profile:v', 'high',
+      ...noMeta,
+      '-movflags', '+faststart', // ダウンロード途中から再生できるように
+      out,
+    ], { maxBuffer: 50 * 1024 * 1024 });
+    created.push(out);
 
-  // 安全装置: 位置情報が残っていないか確認
-  const check = await probe(ffmpeg, out);
-  if (/location|©xyz|GPS/i.test(check.stderr)) {
-    await fs.rm(out, { force: true });
-    throw new Error('変換後の動画に位置情報が残っていたため中止しました');
+    // お試し版（ページ上で音なしループ再生する軽量版）。冒頭の手ブレを避けて少し後ろから
+    const start = info.duration && info.duration > PREVIEW_SEC + 3 ? 1.5 : 0;
+    const previewOut = path.join(DOCS, preview);
+    await run(ffmpeg, [
+      '-hide_banner', '-loglevel', 'error', '-y', '-ss', String(start), '-t', String(PREVIEW_SEC), '-i', out,
+      '-an', '-vf', scale(PREVIEW_MAX),
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-profile:v', 'high',
+      ...noMeta, '-movflags', '+faststart',
+      previewOut,
+    ], { maxBuffer: 50 * 1024 * 1024 });
+    created.push(previewOut);
+
+    // 安全装置: 位置情報・音声が残っていないか確認
+    for (const f of created) {
+      const check = await probe(ffmpeg, f);
+      if (/location|©xyz|GPS/i.test(check.stderr)) throw new Error('変換後の動画に位置情報が残っていたため中止しました');
+      if (!VIDEO_AUDIO && /Stream #.*Audio:/.test(check.stderr)) throw new Error('変換後の動画に音声が残っていたため中止しました');
+    }
+
+    // 静止画（再生前の表示用）とサムネイル
+    const grab = (ss) =>
+      run(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-ss', ss, '-i', out, '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'png', '-'],
+        { encoding: 'buffer', maxBuffer: 100 * 1024 * 1024 }).then((r) => r.stdout);
+    let frame = await grab(String(start + 0.3));
+    if (!frame.length) frame = await grab('0');
+    const meta = await sharp(frame).metadata();
+    await sharp(frame).resize(POSTER_MAX, POSTER_MAX, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(DOCS, poster));
+    created.push(path.join(DOCS, poster));
+    await makeThumb(frame, path.join(DOCS, thumb));
+    created.push(path.join(DOCS, thumb));
+
+    const { size } = await fs.stat(out);
+    const { size: pSize } = await fs.stat(previewOut);
+    return {
+      id, type: 'video', src, preview, poster, thumb,
+      width: meta.width, height: meta.height, duration: info.duration,
+      date, caption: captionFromName(file), hash,
+      _size: size, _extra: `お試し版 ${(pSize / 1024).toFixed(0)}KB`,
+    };
+  } catch (err) {
+    for (const f of created) await fs.rm(f, { force: true });
+    throw err;
   }
-
-  // サムネイル用に1フレーム切り出し
-  const grab = (ss) =>
-    run(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-ss', ss, '-i', out, '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'png', '-'],
-      { encoding: 'buffer', maxBuffer: 100 * 1024 * 1024 }).then((r) => r.stdout);
-  let frame = await grab('0.5');
-  if (!frame.length) frame = await grab('0');
-  const meta = await sharp(frame).metadata();
-  await makeThumb(frame, path.join(DOCS, thumb));
-
-  const { size } = await fs.stat(out);
-  return {
-    id, type: 'video', src, thumb,
-    width: meta.width, height: meta.height, duration: info.duration,
-    date, caption: captionFromName(file), hash,
-    _size: size,
-  };
 }
 
 // ---------- メイン ----------
@@ -300,17 +331,18 @@ async function main() {
         process.stdout.write(`・${isVideo ? '動画' : '写真'}を変換中: ${label} ... `);
         const item = isVideo ? await processVideo(file, hash, ffmpeg) : await processPhoto(file, hash);
         const size = item._size;
+        const extra = item._extra;
         delete item._size;
+        delete item._extra;
         if (size > LIMIT_MB * 1024 * 1024) {
-          await fs.rm(path.join(DOCS, item.src), { force: true });
-          await fs.rm(path.join(DOCS, item.thumb), { force: true });
+          for (const k of ['src', 'thumb', 'preview', 'poster']) if (item[k]) await fs.rm(path.join(DOCS, item[k]), { force: true });
           throw new Error(`変換後も ${mb(size)}MB あり、GitHubの上限(${LIMIT_MB}MB)を超えます。動画を短く切ってください`);
         }
         if (tag) item.tags = [tag];
         db.items.push(item);
         byHash.set(hash, item);
         added++;
-        console.log(`完了 (${mb(size)}MB)${size > WARN_MB * 1024 * 1024 ? ' ⚠️ 大きめです' : ''}`);
+        console.log(`完了 (${mb(size)}MB${extra ? ` / ${extra}` : ''})${size > WARN_MB * 1024 * 1024 ? ' ⚠️ 大きめです' : ''}`);
       }
       const doneDir = tag ? path.join(DONE, tag) : DONE;
       await fs.mkdir(doneDir, { recursive: true });

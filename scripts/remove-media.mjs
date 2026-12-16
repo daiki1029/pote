@@ -19,7 +19,7 @@ for (const id of ids) {
     process.exitCode = 1;
     continue;
   }
-  for (const f of [item.src, item.thumb]) await fs.rm(path.join(DOCS, f), { force: true });
+  for (const f of [item.src, item.thumb, item.preview, item.poster].filter(Boolean)) await fs.rm(path.join(DOCS, f), { force: true });
   db.items = db.items.filter((i) => i !== item);
   console.log(`✓ 削除しました: ${id}`);
 }

@@ -106,9 +106,10 @@ main()
  ├─ 動画 processVideo()
  │    1. probe(): `ffmpeg -i` の stderr から作成日時と長さを読む
  │       （com.apple.quicktime.creationdate を優先。値が ";" 区切りで複数並ぶ場合に対応）
- │    2. libx264 CRF26 / AAC 128k / yuv420p / -map_metadata -1 / +faststart
- │    3. 出力を再度 probe し、location / ©xyz / GPS が残っていれば削除して失敗させる
- │    4. 0.5 秒地点のフレームを PNG で取り出してサムネイルを作る
+ │    2. 本編: libx264 CRF26 / yuv420p / 音声なし(-an、VIDEO_AUDIO=false) / -map_metadata -1 / +faststart
+ │    3. お試し版: 本編の 1.5秒地点から6秒を 640px・CRF30・音声なしで書き出す（*-preview.mp4）
+ │    4. 両方を再度 probe し、位置情報か音声が残っていれば、作ったファイルを全部消して失敗させる
+ │    5. お試し版の開始地点のフレームから、静止画（photos/*-poster.webp、長辺960px）とサムネイルを作る
  ├─ 出力が LIMIT_MB を超えたら出力を消して失敗させる（GitHub の 100MB 制限）
  ├─ media.json に追加 → saveDb() で日付の新しい順にソート
  └─ 元ファイルを inbox/processed/[<tag>/] に移動（失敗したものは inbox に残る）
@@ -122,6 +123,9 @@ main()
 | `THUMB_SIZE` | 500 | サムネイルの一辺。`sharp.strategy.attention` で被写体を中心に切り抜く |
 | `VIDEO_MAX` | 1280 | 動画の長辺(px)。縦動画にも対応 |
 | `VIDEO_CRF` | 26 | x264 の画質。下げると高画質・大容量 |
+| `VIDEO_AUDIO` | false | false のとき音声をすべて削除する |
+| `PREVIEW_SEC` / `PREVIEW_MAX` | 6 / 640 | ページ上でループ再生するお試し版の長さ(秒) / 長辺(px) |
+| `POSTER_MAX` | 960 | 再生前に表示する静止画の長辺(px) |
 | `WARN_MB` / `LIMIT_MB` | 50 / 100 | GitHub の警告サイズ / 拒否サイズ |
 
 ### 黒帯の切り取り（`trimBars`）
@@ -167,6 +171,7 @@ LINE の保存画像やスクリーンショットに付く黒帯を取り除き
 | `extraStats` | `{label, value, unit?, note?}[]` | About の数字に追加する項目（例: ほっぺの容量 ∞） |
 | `food` | `{headline, likes[], dislikes[], note}` | Food セクション |
 | `traits` | `{kicker, title, body, tag?}[]` | 性格。`tag` があればその写真（最大2枚）を横に表示 |
+| `movie` | `{kicker, headline, body}` | Movie セクション（動画が1本もなければ非表示） |
 | `sleep` | `{tag, wakeTag?, headline, body, wakeLabel?}` | Sleep セクション。`wakeTag` の写真は最後に `wakeLabel` 付きで表示 |
 | `en` | `Partial<site>` | 英語版の上書き（§6 の i18n） |
 
@@ -179,6 +184,7 @@ LINE の保存画像やスクリーンショットに付く黒帯を取り除き
 | `src` / `thumb` | string | `docs/` からの相対パス |
 | `width` / `height` | number | 出力後の寸法（性格の写真の縦横比などに使う） |
 | `duration` | number? | 動画の秒数 |
+| `preview` / `poster` | string? | 動画のお試し版（6秒・音声なし） / 再生前の静止画 |
 | `date` | string | `YYYY-MM-DDTHH:mm:ss`（ローカル時刻、タイムゾーンなし） |
 | `caption` | string | 空文字なら表示しない |
 | `hash` | string | 重複判定用 |
@@ -197,6 +203,7 @@ LINE の保存画像やスクリーンショットに付く黒帯を取り除き
 header.topbar      ロゴ / ナビ / 言語切り替え（mix-blend-mode: difference。ヒーローより下では背景を付けた .solid）
 section#top        ヒーロー: 紹介文、カードの山 (#stack)、巨大ロゴ (#wordmark)、年と時計
 section#about      紹介文 (#statement) + 数字 (#stats)
+section#movie      動画（縦横比を保って行の高さをそろえる。スマホは2列グリッド）
 section#food       好き / 嫌い
 section#traits     性格（JS で article.trait を生成）
 section#sleep      横スクロール (#sleep-strip) + ←→ ボタン
@@ -222,6 +229,7 @@ HTML はほぼ空の箱だけで、中身はすべて `app.js` が `media.json` 
 | About | `buildAbout()` | 紹介文の分割と数字（生後・人間換算・日数・extraStats）の生成 |
 | | `humanAge(months)` | `HUMAN_AGE_TABLE` を区間ごとに直線補間（36ヶ月以降は1ヶ月あたり +1.5歳） |
 | | `countUp()` | 数字が画面に入ったら 0 から増えていく演出（ease-out） |
+| 動画 | `buildMovie()` / `movieObserver` | お試し版を `preload="none"` で置き、画面に50%以上入ったものだけ `muted` でループ再生する（外れたら停止）。タップで本編を拡大表示 |
 | 各セクション | `buildFood()` / `buildTraits()` / `buildSleep()` / `setupStripNav()` | タグで写真を絞り込んで描画 |
 | アルバム | `render()` / `tile()` / `updateCounts()` | 月ごとにまとめた一覧。写真と動画の両方があるときだけ絞り込みを表示 |
 | 拡大表示 | `open(list, index)` / `step()` / `openFromHash()` | 開いた一覧（アルバム / Sleep / 性格）の中で前後に移動。`#id` を URL に反映 |

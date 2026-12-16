@@ -503,7 +503,8 @@ html[lang="en"] .stat-num small { font-family: var(--font-en); font-weight: 600;
 .lead {
   margin: clamp(20px, 3vh, 32px) 0 0;
   word-break: auto-phrase;
-  max-width: 30em;
+  white-space: pre-line;
+  max-width: 34em;
   font-size: clamp(16px, 1.5vw, 21px);
   font-weight: 500;
   line-height: 1.85;
@@ -518,6 +519,43 @@ html[lang="en"] .stat-num small { font-family: var(--font-en); font-weight: 600;
   transition-delay: var(--d, 0s);
 }
 .reveal.in { opacity: 1; transform: none; }
+
+/* ---- 動画 ---- */
+.movie-grid {
+  --row: clamp(220px, 26vw, 380px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(48px, 8vh, 96px);
+}
+/* 最後の行が引き伸ばされすぎないように */
+.movie-grid::after { content: ""; flex: 999 1 0; }
+.movie-card {
+  position: relative;
+  flex: var(--ar) 1 calc(var(--row) * var(--ar));
+  aspect-ratio: var(--ar);
+  max-height: calc(var(--row) * 1.6);
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--soft);
+  cursor: zoom-in;
+}
+.movie-card video,
+.movie-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--ease); }
+@media (hover: hover) { .movie-card:hover video, .movie-card:hover img { transform: scale(1.03); } }
+.movie-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.movie-card:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 
 /* ---- 食べ物 ---- */
 .food { background: var(--soft); }
@@ -681,7 +719,14 @@ html[lang="en"] .stat-num small { font-family: var(--font-en); font-weight: 600;
 
 /* スマホ */
 @media (max-width: 720px) {
-  .nav { gap: 14px; align-items: center; }
+  .nav { gap: 11px; align-items: center; }
+  .nav a { font-size: 11px; letter-spacing: 0.03em; }
+  /* スマホ: 2列のグリッド。縦動画は2本並べ(3:4に切り抜き)、横動画は横幅いっぱい */
+  .movie-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 4px; }
+  .movie-grid::after { display: none; }
+  .movie-card { aspect-ratio: 3 / 4; max-height: none; }
+  .movie-card.wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+  .movie-badge { left: 6px; bottom: 6px; font-size: 10px; padding: 1px 6px; }
   .nav a { font-size: 12px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stat-num { font-size: 52px; }

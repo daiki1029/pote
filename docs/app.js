@@ -329,6 +329,55 @@ function countUp(node) {
   requestAnimationFrame(frame);
 }
 
+// ========== 動画 ==========
+
+// 画面に入ったお試し版だけを再生し、外れたら止める（通信量とCPUの節約）
+const movieObserver = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    const v = e.target;
+    if (e.isIntersecting && e.intersectionRatio >= 0.5) v.play().catch(() => {});
+    else v.pause();
+  }
+}, { threshold: [0, 0.5] });
+
+function buildMovie(movie) {
+  const videos = state.items.filter((i) => i.type === 'video');
+  $('#movie').hidden = !movie || !videos.length;
+  if ($('#movie').hidden) return;
+  $('#movie-kicker').textContent = movie.kicker ?? 'Movie';
+  $('#movie-headline').textContent = movie.headline ?? '';
+  $('#movie-body').textContent = movie.body ?? '';
+
+  // 古い順に並べる（成長の記録として）
+  const list = [...videos].reverse();
+  const grid = $('#movie-grid');
+  grid.querySelectorAll('video').forEach((v) => movieObserver.unobserve(v));
+  grid.replaceChildren(...list.map((item, i) => {
+    const ratio = item.width / item.height;
+    const media = !reduceMotion && item.preview
+      ? el('video', { src: item.preview, poster: item.poster ?? '', muted: true, loop: true, playsInline: true, preload: 'none', disablePictureInPicture: true })
+      : el('img', { src: item.poster ?? item.thumb, alt: item.caption || '', loading: 'lazy', decoding: 'async' });
+    if (media.tagName === 'VIDEO') {
+      media.defaultMuted = true; // iOS で自動再生させるには muted 属性が必要
+      media.setAttribute('muted', '');
+      movieObserver.observe(media);
+    }
+    const btn = el('button', {
+      type: 'button',
+      className: `movie-card reveal${ratio > 1 ? ' wide' : ''}`,
+      ariaLabel: [T[state.lang].video, item.caption, formatDuration(item.duration)].filter(Boolean).join(' '),
+    }, [
+      media,
+      el('span', { className: 'movie-badge', textContent: `▶ ${formatDuration(item.duration)}` }),
+    ]);
+    // 縦横比に合わせて横幅を伸び縮みさせ、行の高さをそろえる
+    btn.style.setProperty('--ar', ratio.toFixed(4));
+    btn.style.setProperty('--d', `${(i % 4) * 0.08}s`);
+    btn.addEventListener('click', () => open(list, i));
+    return btn;
+  }));
+}
+
 // ========== 3. 食べ物 ==========
 
 function buildFood(food) {
@@ -543,7 +592,7 @@ function open(list, index) {
 
   const media =
     item.type === 'video'
-      ? el('video', { src: item.src, controls: true, playsInline: true, autoplay: true, preload: 'metadata' })
+      ? el('video', { src: item.src, poster: item.poster ?? '', controls: true, playsInline: true, autoplay: true, muted: true, preload: 'metadata' })
       : el('img', { src: item.src, alt: item.caption || '', width: item.width, height: item.height });
   stage.replaceChildren(media);
 
@@ -642,6 +691,7 @@ function applyLang() {
 
   applySite(state.site);
   tickClock();
+  buildMovie(state.site.movie);
   buildFood(state.site.food);
   buildTraits(state.site.traits);
   buildSleep(state.site.sleep);
