@@ -555,7 +555,18 @@ html[lang="en"] .stat-num small { font-family: var(--font-en); font-weight: 600;
   font-weight: 600;
   pointer-events: none;
 }
+.movie-card.clone { display: none; }
+@media (max-width: 720px) { .movie-card.clone { display: inline-block; } }
 .movie-card:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.movie-count {
+  display: none;
+  margin: 14px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
 
 /* ---- 食べ物 ---- */
 .food { background: var(--soft); }
@@ -721,11 +732,27 @@ html[lang="en"] .stat-num small { font-family: var(--font-en); font-weight: 600;
 @media (max-width: 720px) {
   .nav { gap: 11px; align-items: center; }
   .nav a { font-size: 11px; letter-spacing: 0.03em; }
-  /* スマホ: 2列のグリッド。縦動画は2本並べ(3:4に切り抜き)、横動画は横幅いっぱい */
-  .movie-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 4px; }
-  .movie-grid::after { display: none; }
-  .movie-card { aspect-ratio: 3 / 4; max-height: none; }
-  .movie-card.wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+  /* スマホ: 横にスワイプするスライド。カードはすべて 3:4 にそろえる（タップで本編を元の比率で再生） */
+  .movie-grid {
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin-left: calc(var(--pad) * -1);
+    margin-right: calc(var(--pad) * -1);
+    padding: 0 var(--pad) 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .movie-grid::-webkit-scrollbar { display: none; }
+  .movie-grid::after { content: none; }
+  .movie-card {
+    flex: none;
+    width: 72vw;
+    aspect-ratio: 3 / 4;
+    max-height: none;
+  }
+  /* 流れながら画面に入ってくるので、ふわっと出る演出は付けない */
+  .movie-card.reveal { opacity: 1; transform: none; }
+  .movie-count { display: block; }
   .movie-badge { left: 6px; bottom: 6px; font-size: 10px; padding: 1px 6px; }
   .nav a { font-size: 12px; }
   .stats { grid-template-columns: 1fr 1fr; }

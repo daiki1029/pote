@@ -203,7 +203,7 @@ LINE の保存画像やスクリーンショットに付く黒帯を取り除き
 header.topbar      ロゴ / ナビ / 言語切り替え（mix-blend-mode: difference。ヒーローより下では背景を付けた .solid）
 section#top        ヒーロー: 紹介文、カードの山 (#stack)、巨大ロゴ (#wordmark)、年と時計
 section#about      紹介文 (#statement) + 数字 (#stats)
-section#movie      動画（縦横比を保って行の高さをそろえる。スマホは2列グリッド）
+section#movie      動画（PC: 縦横比を保って行の高さをそろえる。スマホ: 3:4 カードが左へ流れ続ける横スライド）
 section#food       好き / 嫌い
 section#traits     性格（JS で article.trait を生成）
 section#sleep      横スクロール (#sleep-strip) + ←→ ボタン
@@ -230,6 +230,7 @@ HTML はほぼ空の箱だけで、中身はすべて `app.js` が `media.json` 
 | | `humanAge(months)` | `HUMAN_AGE_TABLE` を区間ごとに直線補間（36ヶ月以降は1ヶ月あたり +1.5歳） |
 | | `countUp()` | 数字が画面に入ったら 0 から増えていく演出（ease-out） |
 | 動画 | `buildMovie()` / `movieObserver` | お試し版を `preload="none"` で置き、画面に50%以上入ったものだけ `muted` でループ再生する（外れたら停止）。タップで本編を拡大表示 |
+| 動画スライド（スマホ） | `startMovieAuto()` / `updateMovieCount()` | 同じ並びの複製（`.clone`、PCでは非表示）を後ろにつなげ、rAF で `MOVIE_SPEED` px/秒ずつ左へ流す。1周ぶん進んだら継ぎ目なく先頭へ戻す。触ったら `MOVIE_IDLE_MS` だけ止める。`prefers-reduced-motion` では流さない |
 | 各セクション | `buildFood()` / `buildTraits()` / `buildSleep()` / `setupStripNav()` | タグで写真を絞り込んで描画 |
 | アルバム | `render()` / `tile()` / `updateCounts()` | 月ごとにまとめた一覧。写真と動画の両方があるときだけ絞り込みを表示 |
 | 拡大表示 | `open(list, index)` / `step()` / `openFromHash()` | 開いた一覧（アルバム / Sleep / 性格）の中で前後に移動。`#id` を URL に反映 |

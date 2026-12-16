@@ -352,7 +352,7 @@ function buildMovie(movie) {
   const list = [...videos].reverse();
   const grid = $('#movie-grid');
   grid.querySelectorAll('video').forEach((v) => movieObserver.unobserve(v));
-  grid.replaceChildren(...list.map((item, i) => {
+  const makeCard = (item, i, clone = false) => {
     const ratio = item.width / item.height;
     const media = !reduceMotion && item.preview
       ? el('video', { src: item.preview, poster: item.poster ?? '', muted: true, loop: true, playsInline: true, preload: 'none', disablePictureInPicture: true })
@@ -374,9 +374,64 @@ function buildMovie(movie) {
     btn.style.setProperty('--ar', ratio.toFixed(4));
     btn.style.setProperty('--d', `${(i % 4) * 0.08}s`);
     btn.addEventListener('click', () => open(list, i));
+    if (clone) {
+      // ループ用の複製（スマホのみ表示）。読み上げ・Tab 移動からは外す
+      btn.classList.add('clone');
+      btn.setAttribute('aria-hidden', 'true');
+      btn.tabIndex = -1;
+    }
     return btn;
-  }));
+  };
+  const cards = list.map((item, i) => makeCard(item, i));
+  // 途切れずに回り続けるよう、同じ並びをもう1周ぶん後ろにつなげる
+  const clones = reduceMotion ? [] : list.map((item, i) => makeCard(item, i, true));
+  grid.replaceChildren(...cards, ...clones);
+  movieAuto.pos = grid.scrollLeft = 0;
+  updateMovieCount();
 }
+
+// スマホのスライド表示で「何本目か」を出す（PCのグリッド表示では CSS で非表示）
+function updateMovieCount() {
+  const grid = $('#movie-grid');
+  const n = grid.querySelectorAll('.movie-card:not(.clone)').length;
+  const first = grid.firstElementChild;
+  if (!n || !first) return;
+  const step = first.offsetWidth + parseFloat(getComputedStyle(grid).columnGap || '0');
+  const i = Math.round(grid.scrollLeft / (step || 1)) % n;
+  $('#movie-count').textContent = `${i + 1} / ${n}`;
+}
+$('#movie-grid').addEventListener('scroll', () => requestAnimationFrame(updateMovieCount), { passive: true });
+
+// スマホのスライドを、左へゆっくり流し続ける（メリーゴーランドのように一周したら先頭へ戻る）
+// PCのグリッド表示では横スクロールがないので何もしない
+const movieAuto = { visible: false, pausedUntil: 0, pos: 0, last: 0 };
+const MOVIE_SPEED = 24;       // 流れる速さ（px/秒）
+const MOVIE_IDLE_MS = 3000;   // 指で触ったあと、再び流れ始めるまでの時間
+function startMovieAuto() {
+  if (reduceMotion) return;
+  const grid = $('#movie-grid');
+  const frame = (now) => {
+    requestAnimationFrame(frame);
+    const dt = Math.min(now - (movieAuto.last || now), 100) / 1000;
+    movieAuto.last = now;
+    const clone = grid.querySelector('.clone');
+    if (!clone || grid.scrollWidth <= grid.clientWidth + 4) return;           // スライド表示でない
+    if (!movieAuto.visible || document.hidden || viewer.open) return;          // 見えていない・拡大表示中
+    const loop = clone.offsetLeft - grid.firstElementChild.offsetLeft;        // 1周ぶんの長さ
+    if (Date.now() < movieAuto.pausedUntil) {                                 // 操作中は指に任せる
+      movieAuto.pos = grid.scrollLeft;
+      return;
+    }
+    movieAuto.pos += MOVIE_SPEED * dt;
+    if (movieAuto.pos >= loop) movieAuto.pos -= loop;                         // 複製に入ったら継ぎ目なく先頭へ
+    grid.scrollLeft = movieAuto.pos;
+  };
+  requestAnimationFrame(frame);
+}
+for (const ev of ['touchstart', 'touchmove', 'pointerdown', 'wheel']) {
+  $('#movie-grid').addEventListener(ev, () => (movieAuto.pausedUntil = Date.now() + MOVIE_IDLE_MS), { passive: true });
+}
+new IntersectionObserver(([e]) => (movieAuto.visible = e.isIntersecting), { threshold: 0.4 }).observe($('#movie-grid'));
 
 // ========== 3. 食べ物 ==========
 
@@ -733,6 +788,7 @@ async function init() {
   const everyday = photos.filter((i) => !(i.tags ?? []).length);
   buildStack(featured.length ? featured : shuffle(everyday.length ? everyday : photos));
   setupStripNav();
+  startMovieAuto();
   onScroll();
   const openedFromLink = openFromHash();
 
