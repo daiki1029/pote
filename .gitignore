@@ -1,0 +1,12 @@
+node_modules/
+# 元ファイル（位置情報を含む可能性あり）は絶対に公開しない
+inbox/
+.DS_Store
+
+# 元写真の置き場所（公開しない）
+ポテ/
+normal/
+sleep/
+wakeup/
+security/
+interaction/

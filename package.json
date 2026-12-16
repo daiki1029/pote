@@ -1,0 +1,19 @@
+{
+  "name": "ham-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ハムスターの写真・動画アルバム（GitHub Pages）",
+  "scripts": {
+    "add": "node scripts/add-media.mjs",
+    "remove": "node scripts/remove-media.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "dependencies": {
+    "exifr": "^7.1.3",
+    "sharp": "^0.35.6"
+  }
+}

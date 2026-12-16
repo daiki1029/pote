@@ -1,0 +1,576 @@
+{
+  "site": {
+    "title": "Pote — ハムスターのポテ",
+    "description": "ハムスターのポテの写真と動画。1秒ごとに、かわいいを更新中。",
+    "name": "ポテ",
+    "nameEn": "Pote",
+    "since": 2026,
+    "intro": "1秒ごとに、かわいいを更新中。\n9月生まれのハムスター。",
+    "statement": "ひまわりの種は、一瞬で収納。家に触れたら、全力で抗議。眠くなったら、どこでもベッド。小さな体に、こだわりがぎっしり詰まったハムスター。それが、ポテです。",
+    "birthday": "2026-09-15",
+    "birthdayLabel": "2026年9月中旬",
+    "adopted": "2026-10-29",
+    "adoptedLabel": "2026年10月29日",
+    "extraStats": [
+      {
+        "label": "ほっぺの容量",
+        "value": "∞",
+        "note": "※本人調べ"
+      }
+    ],
+    "food": {
+      "headline": "グルメです。\nただし、こだわり強め。",
+      "likes": [
+        "ひまわりの種",
+        "チーズ",
+        "さつまいもチップ",
+        "バナナチップス",
+        "肉チュロス",
+        "酵素サプリメント",
+        "ミックスフードの緑のやつ",
+        "ミックスフードの黄色のやつ"
+      ],
+      "dislikes": [
+        "ドライフルーツ（全部）",
+        "煮干し",
+        "ミックスフードのオレンジのやつ",
+        "ペレット",
+        "液状チーズ（チュール）"
+      ],
+      "note": "ミックスフードは、色で選ぶ派。緑と黄色は好き。オレンジは、許さない。"
+    },
+    "traits": [
+      {
+        "kicker": "Security",
+        "title": "家に触れたら、\nブチギレ。",
+        "body": "ケージの中は、ポテの聖域。勝手に触れば、すぐさま全力で抗議します。セキュリティは、業界最高水準。",
+        "tag": "security"
+      },
+      {
+        "kicker": "Surveillance",
+        "title": "常に人間を監視、\n餌がもらえる\nその時まで。",
+        "body": "テントのすき間から、じっと見つめる視線。それは愛情ではなく、たぶん食料調達のため。ひまわりの種が出てくるまで、監視は終わりません。",
+        "tag": "interaction"
+      }
+    ],
+    "sleep": {
+      "tag": "sleep",
+      "headline": "どこでも、\n熟睡モード。",
+      "body": "ごはん皿の中でも、トンネルの入口でも。眠くなったら、そこがベッド。",
+      "wakeTag": "wakeup",
+      "wakeLabel": "おはよう。"
+    },
+    "en": {
+      "title": "Pote — a hamster",
+      "description": "Photos and videos of Pote the hamster. Updating cuteness, every second.",
+      "name": "Pote",
+      "intro": "Updating cuteness, every second.\nA hamster born in September.",
+      "statement": "Sunflower seeds, stored in an instant. Touch the house, and expect a full-volume protest. Sleepy? Anywhere is a bed. A tiny body, packed with strong opinions. This is Pote.",
+      "birthdayLabel": "mid-September 2026",
+      "adoptedLabel": "Oct 29, 2026",
+      "extraStats": [
+        {
+          "label": "Cheek capacity",
+          "note": "*Self-reported"
+        }
+      ],
+      "food": {
+        "headline": "A gourmet.\nWith very strong opinions.",
+        "likes": [
+          "Sunflower seeds",
+          "Cheese",
+          "Sweet potato chips",
+          "Banana chips",
+          "Meat churros",
+          "Enzyme supplements",
+          "The green bits in the food mix",
+          "The yellow bits in the food mix"
+        ],
+        "dislikes": [
+          "Dried fruit (all of it)",
+          "Dried sardines",
+          "The orange bits in the food mix",
+          "Pellets",
+          "Lickable cheese treats"
+        ],
+        "note": "Picks the mix by color. Green and yellow: yes. Orange: absolutely not."
+      },
+      "traits": [
+        {
+          "title": "Touch the house.\nFace the fury.",
+          "body": "The cage is a sanctuary. Lay a finger on it, and the protest begins immediately. Security: industry-leading."
+        },
+        {
+          "title": "Always watching.\nUntil the snacks arrive.",
+          "body": "That steady gaze from the tent? Probably not affection — just supply-chain management. Surveillance continues until the sunflower seeds are served."
+        }
+      ],
+      "sleep": {
+        "headline": "Deep sleep mode.\nAnywhere.",
+        "body": "In the food bowl. At the tunnel entrance. When sleep calls, wherever Pote is becomes the bed.",
+        "wakeLabel": "Good morning."
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "20261216-155221-d989f0a6",
+      "type": "photo",
+      "src": "media/photos/20261216-155221-d989f0a6.webp",
+      "thumb": "media/thumbs/20261216-155221-d989f0a6.webp",
+      "width": 1206,
+      "height": 1608,
+      "date": "2026-12-16T15:52:21",
+      "caption": "",
+      "hash": "d989f0a6"
+    },
+    {
+      "id": "20261216-155221-1d90ece1",
+      "type": "photo",
+      "src": "media/photos/20261216-155221-1d90ece1.webp",
+      "thumb": "media/thumbs/20261216-155221-1d90ece1.webp",
+      "width": 1206,
+      "height": 1608,
+      "date": "2026-12-16T15:52:21",
+      "caption": "",
+      "hash": "1d90ece1"
+    },
+    {
+      "id": "20261216-155221-e777626e",
+      "type": "photo",
+      "src": "media/photos/20261216-155221-e777626e.webp",
+      "thumb": "media/thumbs/20261216-155221-e777626e.webp",
+      "width": 1206,
+      "height": 1608,
+      "date": "2026-12-16T15:52:21",
+      "caption": "",
+      "hash": "e777626e"
+    },
+    {
+      "id": "20261216-155221-ada8785c",
+      "type": "photo",
+      "src": "media/photos/20261216-155221-ada8785c.webp",
+      "thumb": "media/thumbs/20261216-155221-ada8785c.webp",
+      "width": 1206,
+      "height": 1608,
+      "date": "2026-12-16T15:52:21",
+      "caption": "",
+      "hash": "ada8785c"
+    },
+    {
+      "id": "20261216-155221-8394fa6f",
+      "type": "photo",
+      "src": "media/photos/20261216-155221-8394fa6f.webp",
+      "thumb": "media/thumbs/20261216-155221-8394fa6f.webp",
+      "width": 1206,
+      "height": 1608,
+      "date": "2026-12-16T15:52:21",
+      "caption": "",
+      "hash": "8394fa6f"
+    },
+    {
+      "id": "20261215-232920-afa78608",
+      "type": "photo",
+      "src": "media/photos/20261215-232920-afa78608.webp",
+      "thumb": "media/thumbs/20261215-232920-afa78608.webp",
+      "width": 2048,
+      "height": 1536,
+      "date": "2026-12-15T23:29:20",
+      "caption": "",
+      "hash": "afa78608",
+      "tags": [
+        "sleep"
+      ]
+    },
+    {
+      "id": "20261213-135048-08c40627",
+      "type": "photo",
+      "src": "media/photos/20261213-135048-08c40627.webp",
+      "thumb": "media/thumbs/20261213-135048-08c40627.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-12-13T13:50:48",
+      "caption": "",
+      "hash": "08c40627",
+      "tags": [
+        "sleep"
+      ]
+    },
+    {
+      "id": "20261213-031317-6e491ee6",
+      "type": "photo",
+      "src": "media/photos/20261213-031317-6e491ee6.webp",
+      "thumb": "media/thumbs/20261213-031317-6e491ee6.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-12-13T03:13:17",
+      "caption": "",
+      "hash": "6e491ee6",
+      "tags": [
+        "sleep"
+      ]
+    },
+    {
+      "id": "20261213-003345-e37b5278",
+      "type": "photo",
+      "src": "media/photos/20261213-003345-e37b5278.webp",
+      "thumb": "media/thumbs/20261213-003345-e37b5278.webp",
+      "width": 2048,
+      "height": 1536,
+      "date": "2026-12-13T00:33:45",
+      "caption": "",
+      "hash": "e37b5278",
+      "tags": [
+        "wakeup"
+      ]
+    },
+    {
+      "id": "20261212-220159-8fb625bf",
+      "type": "photo",
+      "src": "media/photos/20261212-220159-8fb625bf.webp",
+      "thumb": "media/thumbs/20261212-220159-8fb625bf.webp",
+      "width": 2048,
+      "height": 1536,
+      "date": "2026-12-12T22:01:59",
+      "caption": "",
+      "hash": "8fb625bf",
+      "tags": [
+        "sleep"
+      ]
+    },
+    {
+      "id": "20261212-115703-c50b0cf3",
+      "type": "photo",
+      "src": "media/photos/20261212-115703-c50b0cf3.webp",
+      "thumb": "media/thumbs/20261212-115703-c50b0cf3.webp",
+      "width": 868,
+      "height": 1545,
+      "date": "2026-12-12T11:57:03",
+      "caption": "",
+      "hash": "c50b0cf3",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "20261208-073844-95577610",
+      "type": "photo",
+      "src": "media/photos/20261208-073844-95577610.webp",
+      "thumb": "media/thumbs/20261208-073844-95577610.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-12-08T07:38:44",
+      "caption": "",
+      "hash": "95577610"
+    },
+    {
+      "id": "20261206-224055-77f873a1",
+      "type": "photo",
+      "src": "media/photos/20261206-224055-77f873a1.webp",
+      "thumb": "media/thumbs/20261206-224055-77f873a1.webp",
+      "width": 2048,
+      "height": 1536,
+      "date": "2026-12-06T22:40:55",
+      "caption": "",
+      "hash": "77f873a1",
+      "tags": [
+        "sleep"
+      ]
+    },
+    {
+      "id": "20261201-191056-dcfda67c",
+      "type": "photo",
+      "src": "media/photos/20261201-191056-dcfda67c.webp",
+      "thumb": "media/thumbs/20261201-191056-dcfda67c.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-12-01T19:10:56",
+      "caption": "",
+      "hash": "dcfda67c"
+    },
+    {
+      "id": "20261130-123450-0d41a04f",
+      "type": "photo",
+      "src": "media/photos/20261130-123450-0d41a04f.webp",
+      "thumb": "media/thumbs/20261130-123450-0d41a04f.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-11-30T12:34:50",
+      "caption": "",
+      "hash": "0d41a04f",
+      "tags": [
+        "sleep"
+      ]
+    },
+    {
+      "id": "20261129-180046-9a91166e",
+      "type": "photo",
+      "src": "media/photos/20261129-180046-9a91166e.webp",
+      "thumb": "media/thumbs/20261129-180046-9a91166e.webp",
+      "width": 2048,
+      "height": 1536,
+      "date": "2026-11-29T18:00:46",
+      "caption": "",
+      "hash": "9a91166e"
+    },
+    {
+      "id": "20261127-212929-7bb672f9",
+      "type": "photo",
+      "src": "media/photos/20261127-212929-7bb672f9.webp",
+      "thumb": "media/thumbs/20261127-212929-7bb672f9.webp",
+      "width": 2048,
+      "height": 1536,
+      "date": "2026-11-27T21:29:29",
+      "caption": "",
+      "hash": "7bb672f9"
+    },
+    {
+      "id": "20261123-225207-38952684",
+      "type": "photo",
+      "src": "media/photos/20261123-225207-38952684.webp",
+      "thumb": "media/thumbs/20261123-225207-38952684.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-11-23T22:52:07",
+      "caption": "",
+      "hash": "38952684"
+    },
+    {
+      "id": "20261123-224245-77f5e1d8",
+      "type": "photo",
+      "src": "media/photos/20261123-224245-77f5e1d8.webp",
+      "thumb": "media/thumbs/20261123-224245-77f5e1d8.webp",
+      "width": 2048,
+      "height": 1536,
+      "date": "2026-11-23T22:42:45",
+      "caption": "",
+      "hash": "77f5e1d8"
+    },
+    {
+      "id": "20261122-182447-a396dc22",
+      "type": "photo",
+      "src": "media/photos/20261122-182447-a396dc22.webp",
+      "thumb": "media/thumbs/20261122-182447-a396dc22.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-11-22T18:24:47",
+      "caption": "",
+      "hash": "a396dc22"
+    },
+    {
+      "id": "20261120-225428-6727f74f",
+      "type": "photo",
+      "src": "media/photos/20261120-225428-6727f74f.webp",
+      "thumb": "media/thumbs/20261120-225428-6727f74f.webp",
+      "width": 2048,
+      "height": 1536,
+      "date": "2026-11-20T22:54:28",
+      "caption": "",
+      "hash": "6727f74f"
+    },
+    {
+      "id": "20261120-213234-5b300505",
+      "type": "photo",
+      "src": "media/photos/20261120-213234-5b300505.webp",
+      "thumb": "media/thumbs/20261120-213234-5b300505.webp",
+      "width": 2048,
+      "height": 1536,
+      "date": "2026-11-20T21:32:34",
+      "caption": "",
+      "hash": "5b300505",
+      "tags": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "20261120-213144-7958d67d",
+      "type": "photo",
+      "src": "media/photos/20261120-213144-7958d67d.webp",
+      "thumb": "media/thumbs/20261120-213144-7958d67d.webp",
+      "width": 2048,
+      "height": 1536,
+      "date": "2026-11-20T21:31:44",
+      "caption": "",
+      "hash": "7958d67d"
+    },
+    {
+      "id": "20261120-213108-75eacd45",
+      "type": "photo",
+      "src": "media/photos/20261120-213108-75eacd45.webp",
+      "thumb": "media/thumbs/20261120-213108-75eacd45.webp",
+      "width": 2048,
+      "height": 1536,
+      "date": "2026-11-20T21:31:08",
+      "caption": "",
+      "hash": "75eacd45"
+    },
+    {
+      "id": "20261120-212621-daf381a8",
+      "type": "photo",
+      "src": "media/photos/20261120-212621-daf381a8.webp",
+      "thumb": "media/thumbs/20261120-212621-daf381a8.webp",
+      "width": 2048,
+      "height": 1536,
+      "date": "2026-11-20T21:26:21",
+      "caption": "",
+      "hash": "daf381a8"
+    },
+    {
+      "id": "20261216-162612-c39f96b6",
+      "type": "photo",
+      "src": "media/photos/20261216-162612-c39f96b6.webp",
+      "thumb": "media/thumbs/20261216-162612-c39f96b6.webp",
+      "width": 1108,
+      "height": 1477,
+      "date": "2026-11-20T10:34:47",
+      "caption": "",
+      "hash": "c39f96b6"
+    },
+    {
+      "id": "20261119-175537-5f8a3808",
+      "type": "photo",
+      "src": "media/photos/20261119-175537-5f8a3808.webp",
+      "thumb": "media/thumbs/20261119-175537-5f8a3808.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-11-19T17:55:37",
+      "caption": "",
+      "hash": "5f8a3808"
+    },
+    {
+      "id": "20261216-162612-7c512cd2",
+      "type": "photo",
+      "src": "media/photos/20261216-162612-7c512cd2.webp",
+      "thumb": "media/thumbs/20261216-162612-7c512cd2.webp",
+      "width": 1108,
+      "height": 1477,
+      "date": "2026-11-18T13:02:06",
+      "caption": "",
+      "hash": "7c512cd2"
+    },
+    {
+      "id": "20261117-082857-c3f88376",
+      "type": "photo",
+      "src": "media/photos/20261117-082857-c3f88376.webp",
+      "thumb": "media/thumbs/20261117-082857-c3f88376.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-11-17T08:28:57",
+      "caption": "",
+      "hash": "c3f88376"
+    },
+    {
+      "id": "20261216-162612-72b83e46",
+      "type": "photo",
+      "src": "media/photos/20261216-162612-72b83e46.webp",
+      "thumb": "media/thumbs/20261216-162612-72b83e46.webp",
+      "width": 1108,
+      "height": 1477,
+      "date": "2026-11-12T21:25:39",
+      "caption": "",
+      "hash": "72b83e46"
+    },
+    {
+      "id": "20261108-121636-3459c6cd",
+      "type": "photo",
+      "src": "media/photos/20261108-121636-3459c6cd.webp",
+      "thumb": "media/thumbs/20261108-121636-3459c6cd.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-11-08T12:16:36",
+      "caption": "",
+      "hash": "3459c6cd"
+    },
+    {
+      "id": "20261106-212501-b1b986bf",
+      "type": "photo",
+      "src": "media/photos/20261106-212501-b1b986bf.webp",
+      "thumb": "media/thumbs/20261106-212501-b1b986bf.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-11-06T21:25:01",
+      "caption": "",
+      "hash": "b1b986bf",
+      "tags": [
+        "sleep"
+      ]
+    },
+    {
+      "id": "20261106-091213-3d6a7bb1",
+      "type": "photo",
+      "src": "media/photos/20261106-091213-3d6a7bb1.webp",
+      "thumb": "media/thumbs/20261106-091213-3d6a7bb1.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-11-06T09:12:13",
+      "caption": "",
+      "hash": "3d6a7bb1"
+    },
+    {
+      "id": "20261102-181222-3037b6ed",
+      "type": "photo",
+      "src": "media/photos/20261102-181222-3037b6ed.webp",
+      "thumb": "media/thumbs/20261102-181222-3037b6ed.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-11-02T18:12:22",
+      "caption": "",
+      "hash": "3037b6ed"
+    },
+    {
+      "id": "20261102-181048-969b5a97",
+      "type": "photo",
+      "src": "media/photos/20261102-181048-969b5a97.webp",
+      "thumb": "media/thumbs/20261102-181048-969b5a97.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-11-02T18:10:48",
+      "caption": "",
+      "hash": "969b5a97"
+    },
+    {
+      "id": "20261031-173045-92ab08bb",
+      "type": "photo",
+      "src": "media/photos/20261031-173045-92ab08bb.webp",
+      "thumb": "media/thumbs/20261031-173045-92ab08bb.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-10-31T17:30:45",
+      "caption": "",
+      "hash": "92ab08bb"
+    },
+    {
+      "id": "20261031-110156-dabfcec0",
+      "type": "photo",
+      "src": "media/photos/20261031-110156-dabfcec0.webp",
+      "thumb": "media/thumbs/20261031-110156-dabfcec0.webp",
+      "width": 2048,
+      "height": 1536,
+      "date": "2026-10-31T11:01:56",
+      "caption": "",
+      "hash": "dabfcec0"
+    },
+    {
+      "id": "20261030-222525-f4629ddf",
+      "type": "photo",
+      "src": "media/photos/20261030-222525-f4629ddf.webp",
+      "thumb": "media/thumbs/20261030-222525-f4629ddf.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-10-30T22:25:25",
+      "caption": "",
+      "hash": "f4629ddf"
+    },
+    {
+      "id": "20261030-081124-e65af135",
+      "type": "photo",
+      "src": "media/photos/20261030-081124-e65af135.webp",
+      "thumb": "media/thumbs/20261030-081124-e65af135.webp",
+      "width": 1536,
+      "height": 2048,
+      "date": "2026-10-30T08:11:24",
+      "caption": "",
+      "hash": "e65af135"
+    }
+  ]
+}
